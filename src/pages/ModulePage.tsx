@@ -13,6 +13,8 @@ import Contact from '../components/Contact';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
 import BgVideo from '../components/BgVideo';
 import SoundToggle from '../components/SoundToggle';
+import Cursor from '../components/Cursor';
+import Reveals from '../components/Reveals';
 import { MODULE_VIDEOS } from '../lib/media';
 import { getModule } from '../modules';
 import { ModuleSlug } from '../types';
@@ -25,22 +27,22 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
+      // El video entra por una ventana que se abre y, al bajar, se cierra a una tarjeta.
       gsap.fromTo(
-        '.module-video',
-        { scale: 1.2, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 2, ease: 'expo.out' }
+        '.module-frame',
+        { clipPath: 'inset(18% 14% 18% 14% round 28px)' },
+        { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.6, ease: 'expo.inOut' }
       );
-      gsap.to('.module-video', {
-        yPercent: 15,
+      gsap.fromTo('.module-video', { scale: 1.35 }, { scale: 1, duration: 2.2, ease: 'expo.out' });
+      const st = { trigger: '.module-hero', start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to('.module-frame', {
+        clipPath: 'inset(6% 4% 10% 4% round 28px)',
         ease: 'none',
-        scrollTrigger: {
-          trigger: '.module-hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
+        immediateRender: false,
+        scrollTrigger: st,
       });
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      gsap.to('.module-video', { yPercent: 12, opacity: 0.4, ease: 'none', scrollTrigger: st });
+      const tl = gsap.timeline({ delay: 0.7, defaults: { ease: 'expo.out' } });
       tl.from('.module-name', { y: 20, opacity: 0, duration: 0.8 })
         .from('.split-word', { yPercent: 110, duration: 1.1, stagger: 0.04 }, '-=0.5')
         .from('.module-intro', { y: 14, opacity: 0, filter: 'blur(6px)', duration: 0.8 }, '-=0.7')
@@ -65,13 +67,15 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
           aria-labelledby="modulo-titulo"
           className="module-hero relative flex min-h-[88svh] items-end overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24"
         >
-          <div className="module-video video-grain absolute inset-0">
-            <BgVideo src={MODULE_VIDEOS[slug]} eager className="h-full w-full" />
+          <div className="module-frame absolute inset-0 overflow-hidden">
+            <div className="module-video video-grain absolute inset-0">
+              <BgVideo src={MODULE_VIDEOS[slug]} eager className="h-full w-full" />
+            </div>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-ink)_0%,rgb(12_16_22/0.78)_48%,rgb(12_16_22/0.2)_100%)]"
+            />
           </div>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-ink)_0%,rgb(12_16_22/0.8)_50%,rgb(12_16_22/0.3)_100%)]"
-          />
           <div
             aria-hidden="true"
             className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent"
@@ -99,6 +103,7 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
               target="_blank"
               rel="noopener noreferrer"
               data-track={m.name}
+              data-magnetic
               className="module-cta mt-9 inline-flex items-center gap-2 rounded-full bg-ember px-7 py-4 text-lg font-bold text-ink transition-colors hover:bg-bone"
             >
               Consultar por {m.name.toLowerCase()}
@@ -109,10 +114,14 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
 
         <section aria-labelledby="incluye-titulo" className="border-t border-line">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-[1fr_1.6fr] md:px-8 md:py-28">
-            <h2 id="incluye-titulo" className="text-3xl font-extrabold leading-[1.05] md:text-5xl">
+            <h2
+              id="incluye-titulo"
+              data-reveal="lines"
+              className="text-3xl font-extrabold leading-[1.05] md:text-5xl"
+            >
               Qué incluye
             </h2>
-            <ul className="grid gap-x-10 sm:grid-cols-2">
+            <ul data-reveal="stagger" className="grid gap-x-10 sm:grid-cols-2">
               {m.includes.map((item) => (
                 <li key={item} className="flex gap-3 border-b border-line py-5 leading-snug">
                   <Check className="mt-0.5 h-5 w-5 shrink-0 text-ember" aria-hidden="true" />
@@ -128,6 +137,7 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
             <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
               <h2
                 id="trabajos-titulo"
+                data-reveal="lines"
                 className="text-3xl font-extrabold leading-[1.05] md:text-5xl"
               >
                 Trabajos propios
@@ -135,7 +145,10 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
               <p className="mt-4 max-w-2xl text-mute">
                 Cosas que hice para mí o como ejemplo. No son clientes.
               </p>
-              <ul className="mt-12 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+              <ul
+                data-reveal="stagger"
+                className="mt-12 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
+              >
                 {m.work.map((w) => (
                   <li key={w.name} className="flex flex-col bg-ink p-6 md:p-8">
                     {w.image ? (
@@ -160,7 +173,11 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
 
         <section aria-labelledby="precios-titulo" className="border-t border-line bg-ink-2">
           <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-            <h2 id="precios-titulo" className="text-3xl font-extrabold leading-[1.05] md:text-5xl">
+            <h2
+              id="precios-titulo"
+              data-reveal="lines"
+              className="text-3xl font-extrabold leading-[1.05] md:text-5xl"
+            >
               {m.packages ? 'Paquetes y precios' : 'Precio'}
             </h2>
 
@@ -231,6 +248,8 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
       <Footer />
       <FloatingWhatsApp message={m.waMessage} />
       <SoundToggle />
+      <Cursor />
+      <Reveals />
     </div>
   );
 }

@@ -20,11 +20,15 @@ export default function Process() {
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
         <h2
           id="proceso-titulo"
+          data-reveal="lines"
           className="max-w-2xl text-3xl font-extrabold leading-[1.05] md:text-5xl"
         >
           Hablás siempre con la misma persona.
         </h2>
-        <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+        <ol
+          data-reveal="stagger"
+          className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3"
+        >
           {STEPS.map((step, i) => (
             <li key={step.title} className="bg-ink p-7 md:p-9">
               <span className="tabular text-sm font-bold text-ember">Paso {i + 1}</span>
