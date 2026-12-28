@@ -1,6 +1,6 @@
 # stonydev.com — guía para agentes
 
-Sitio del estudio StonyDev (React 19 + TypeScript strict + Vite 6 + Tailwind 4 + GSAP).
+Sitio de StonyDev, estudio de una sola persona (Stony; no hay socios ni equipo) (React 19 + TypeScript strict + Vite 6 + Tailwind 4 + GSAP).
 Producción: https://stonydev.com — **Vercel auto-despliega cada push a `main`**, así que
 verificá `npm run lint && npm run build` antes de pushear a main.
 
@@ -16,12 +16,16 @@ verificá `npm run lint && npm run build` antes de pushear a main.
 - **Todo CTA de comunicación deriva a WhatsApp** (+598 92 375 881). El número y los helpers
   (`waLink`, `scrollToId`, `prefersReducedMotion`) viven en `src/config.ts` — nunca hardcodear
   el número en componentes.
-- **Iconos de lucide-react siempre por import nombrado** (o vía `DynamicIcon.tsx` si el nombre
-  viene de datos). `import * as Icons` está prohibido: infla el bundle ~800 KB.
+- **Iconos de lucide-react siempre por import nombrado**. `import * as Icons` está prohibido: infla el bundle ~800 KB.
 - **Toda animación GSAP nueva debe respetar `prefersReducedMotion()`** (early return en el
   useGSAP) y los loops infinitos se pausan fuera de viewport con ScrollTrigger.
 - ScrollTrigger se registra una sola vez en `src/main.tsx`.
-- Los datos de contenido (servicios, proyectos, cotizador, etiquetas) van en `src/data.ts`.
+- Sitio multipágina: cada servicio tiene su `<slug>/index.html` (registrado en
+  `vite.config.ts` y `public/sitemap.xml`); `src/main.tsx` elige Home o ModulePage según
+  `data-page`. El contenido de servicios va en `src/modules.ts`, las demos en `src/data.ts`.
+- Precios solo los del documento "Precios y paquetes de StonyDev"; no inventar clientes,
+  cifras ni testimonios.
+- Píxel de Meta en `src/lib/pixel.ts`, ID por `VITE_META_PIXEL_ID`; sin ID no carga nada.
 - Los proyectos del portfolio son **conceptos de ejemplo**, no clientes reales — mantener las
   etiquetas "Concepto · Demo en vivo".
 - Las demos de `public/demos/` son HTML estático autocontenido con `noindex` y un banner de
@@ -31,4 +35,4 @@ verificá `npm run lint && npm run build` antes de pushear a main.
 
 - `MEJORAS.md` — auditoría completa con estado de implementación y pendientes.
 - SEO: `public/robots.txt`, `public/sitemap.xml`, `public/og.png` (1200×630), JSON-LD en
-  `index.html` (Organization) y en `Faq.tsx` (FAQPage).
+  cada `index.html` (Organization / Service) y en `FaqList.tsx` (FAQPage).
