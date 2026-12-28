@@ -35,12 +35,16 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
       );
       gsap.fromTo('.module-video', { scale: 1.35 }, { scale: 1, duration: 2.2, ease: 'expo.out' });
       const st = { trigger: '.module-hero', start: 'top top', end: 'bottom top', scrub: true };
-      gsap.to('.module-frame', {
-        clipPath: 'inset(6% 4% 10% 4% round 28px)',
-        ease: 'none',
-        immediateRender: false,
-        scrollTrigger: st,
-      });
+      // Recortar el marco con el scroll se ve bien con mouse, pero en el celular
+      // obliga a repintar todo el video en cada cuadro y traba el scroll.
+      if (!window.matchMedia('(pointer: coarse)').matches) {
+        gsap.to('.module-frame', {
+          clipPath: 'inset(6% 4% 10% 4% round 28px)',
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: st,
+        });
+      }
       gsap.to('.module-video', { yPercent: 12, opacity: 0.4, ease: 'none', scrollTrigger: st });
       const tl = gsap.timeline({ delay: 0.7, defaults: { ease: 'expo.out' } });
       tl.from('.module-name', { y: 20, opacity: 0, duration: 0.8 })
@@ -156,6 +160,9 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
                         src={w.image}
                         alt={`Captura de ${w.name}`}
                         loading="lazy"
+                        decoding="async"
+                        width={800}
+                        height={500}
                         className="mb-6 aspect-[16/10] w-full rounded-sm object-cover"
                       />
                     ) : null}
