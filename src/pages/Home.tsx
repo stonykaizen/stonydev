@@ -11,6 +11,10 @@ import Demos from '../components/Demos';
 import FaqList from '../components/FaqList';
 import Contact from '../components/Contact';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
+import BgVideo from '../components/BgVideo';
+import Reel from '../components/Reel';
+import SoundToggle from '../components/SoundToggle';
+import { HERO_VIDEO } from '../lib/media';
 import { GENERAL_FAQS, MODULES } from '../modules';
 import { prefersReducedMotion, scrollToId, waLink, WA_DEFAULT_MESSAGE } from '../config';
 
@@ -27,6 +31,20 @@ export default function Home() {
         .from('.hero-sub', { y: 16, opacity: 0, filter: 'blur(6px)', duration: 0.9 }, '-=0.8')
         .from('.hero-chip', { y: 12, opacity: 0, duration: 0.7, stagger: 0.06 }, '-=0.6')
         .from('.hero-cta', { y: 12, opacity: 0, duration: 0.7, stagger: 0.08 }, '-=0.6');
+
+      // El video entra desde un poco más grande y, al bajar, se aleja y se oscurece.
+      gsap.fromTo('.hero-video', { scale: 1.15 }, { scale: 1, duration: 2.4, ease: 'expo.out' });
+      gsap.to('.hero-video', {
+        yPercent: 18,
+        opacity: 0.25,
+        ease: 'none',
+        scrollTrigger: { trigger: hero.current, start: 'top top', end: 'bottom top', scrub: true },
+      });
+      gsap.to('.hero-content', {
+        yPercent: -12,
+        ease: 'none',
+        scrollTrigger: { trigger: hero.current, start: 'top top', end: 'bottom top', scrub: true },
+      });
     },
     { scope: hero }
   );
@@ -38,14 +56,21 @@ export default function Home() {
         <section
           ref={hero}
           aria-labelledby="hero-titulo"
-          className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28"
+          className="relative flex min-h-[100svh] items-end overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28"
         >
-          {/* Piedra azul de la marca, fuera de foco, como único fondo */}
+          {/* Video de fondo hecho con ElevenLabs: luz azul que arma una grilla */}
+          <div className="hero-video video-grain absolute inset-0">
+            <BgVideo src={HERO_VIDEO} eager className="h-full w-full" />
+          </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-24 h-[34rem] w-[34rem] rounded-[46%_54%_42%_58%/52%_44%_56%_48%] bg-volt opacity-40 blur-[120px]"
+            className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-ink)_0%,rgb(12_16_22/0.75)_45%,rgb(12_16_22/0.2)_100%)]"
           />
-          <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent"
+          />
+          <div className="hero-content relative mx-auto w-full max-w-7xl px-5 md:px-8">
             <h1
               id="hero-titulo"
               className="max-w-[16ch] text-[clamp(2.75rem,8vw,6rem)] font-extrabold leading-[0.95]"
@@ -91,6 +116,7 @@ export default function Home() {
           </div>
         </section>
 
+        <Reel />
         <ModuleIndex />
         <Process />
         <Demos />
@@ -99,6 +125,7 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <SoundToggle />
     </>
   );
 }

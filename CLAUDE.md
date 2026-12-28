@@ -36,3 +36,8 @@ verificá `npm run lint && npm run build` antes de pushear a main.
 - `MEJORAS.md` — auditoría completa con estado de implementación y pendientes.
 - SEO: `public/robots.txt`, `public/sitemap.xml`, `public/og.png` (1200×630), JSON-LD en
   cada `index.html` (Organization / Service) y en `FaqList.tsx` (FAQPage).
+
+## Media
+
+- Background videos live in `public/media/` (see `src/lib/media.ts`). Keep them muted, looped, under ~250 kB each, with a poster. Use `BgVideo`, never a raw autoplaying `<video>`.
+- Audio only through `SoundToggle` (user click). Never autoplay sound.

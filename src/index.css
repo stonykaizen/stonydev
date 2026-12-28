@@ -108,6 +108,65 @@ details[open] .faq-plus {
   transform: rotate(45deg);
 }
 
+/* Barras del botón de sonido: quietas apagado, se mueven con sonido */
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.sound-bars i {
+  width: 2px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.sound-bars[data-on='true'] i {
+  animation: sound-bar 0.9s ease-in-out infinite alternate;
+}
+.sound-bars[data-on='true'] i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.sound-bars[data-on='true'] i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes sound-bar {
+  to {
+    height: 12px;
+  }
+}
+
+/* Grano fino sobre los videos para que se integren con el fondo */
+.video-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Vista previa en video que sigue al mouse sobre el índice de servicios */
+.module-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 22rem;
+  aspect-ratio: 16 / 10;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  opacity: 0;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+}
+@media (hover: none), (max-width: 767px) {
+  .module-preview {
+    display: none;
+  }
+}
+
 /* Con movimiento reducido activo, las animaciones CSS quedan prácticamente instantáneas.
    Las de GSAP se saltean desde los componentes con prefersReducedMotion(). */
 @media (prefers-reduced-motion: reduce) {

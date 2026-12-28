@@ -50,3 +50,9 @@ public/
   las de servicio, Contact al tocar un enlace de WhatsApp y Lead al mandar el formulario.
 - Los precios salen del documento "Precios y paquetes de StonyDev" (pesos uruguayos, sin IVA).
 - La auditoría de mejoras pendientes vive en [`MEJORAS.md`](./MEJORAS.md).
+
+## Videos y sonido
+
+- `public/media/` tiene los videos de fondo (portada y uno por servicio) hechos con ElevenLabs, en `webm` y `mp4` sin audio, en bucle, con un póster `jpg`.
+- Cargan recién cuando están cerca de la pantalla y se pausan al salir. Con "reducir movimiento" o ahorro de datos solo se ve el póster.
+- El sonido de fondo (`ambiente.mp3`) nunca arranca solo: se activa con el botón "Activar sonido".

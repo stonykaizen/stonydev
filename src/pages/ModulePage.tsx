@@ -11,6 +11,9 @@ import Demos from '../components/Demos';
 import FaqList from '../components/FaqList';
 import Contact from '../components/Contact';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
+import BgVideo from '../components/BgVideo';
+import SoundToggle from '../components/SoundToggle';
+import { MODULE_VIDEOS } from '../lib/media';
 import { getModule } from '../modules';
 import { ModuleSlug } from '../types';
 import { prefersReducedMotion, waLink } from '../config';
@@ -22,6 +25,21 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
+      gsap.fromTo(
+        '.module-video',
+        { scale: 1.2, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 2, ease: 'expo.out' }
+      );
+      gsap.to('.module-video', {
+        yPercent: 15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.module-hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
       tl.from('.module-name', { y: 20, opacity: 0, duration: 0.8 })
         .from('.split-word', { yPercent: 110, duration: 1.1, stagger: 0.04 }, '-=0.5')
@@ -45,13 +63,20 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
       <main>
         <section
           aria-labelledby="modulo-titulo"
-          className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24"
+          className="module-hero relative flex min-h-[88svh] items-end overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24"
         >
+          <div className="module-video video-grain absolute inset-0">
+            <BgVideo src={MODULE_VIDEOS[slug]} eager className="h-full w-full" />
+          </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -left-40 top-10 h-[28rem] w-[28rem] rounded-[46%_54%_42%_58%/52%_44%_56%_48%] bg-volt opacity-35 blur-[120px]"
+            className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-ink)_0%,rgb(12_16_22/0.8)_50%,rgb(12_16_22/0.3)_100%)]"
           />
-          <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent"
+          />
+          <div className="relative mx-auto w-full max-w-7xl px-5 md:px-8">
             <a
               href="/#servicios"
               className="inline-flex items-center gap-1.5 text-sm text-mute transition-colors hover:text-bone"
@@ -205,6 +230,7 @@ export default function ModulePage({ slug }: { slug: ModuleSlug }) {
       </main>
       <Footer />
       <FloatingWhatsApp message={m.waMessage} />
+      <SoundToggle />
     </div>
   );
 }
