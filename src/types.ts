@@ -1,50 +1,54 @@
-export type ProjectCategory = 'frontend' | 'fullstack' | 'ecommerce' | 'design';
+export type ModuleSlug =
+  'desarrollo-de-software' | 'paginas-web' | 'branding' | 'redes-sociales' | 'publicidad';
 
-// Objetivo de negocio del proyecto — es lo que filtra el visitante PyME,
-// que piensa en "quiero reservas" antes que en "quiero un fullstack".
-export type ProjectGoal = 'reservas' | 'catalogo' | 'leads';
-
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  category: ProjectCategory;
-  goal: ProjectGoal;
-  tags: string[];
-  image: string;
-  details: string;
-  features: string[];
-  techStack: string[];
-  duration: string;
-  demoUrl?: string;
-}
-
-export interface Service {
-  id: string;
-  icon: string;
-  title: string;
-  description: string;
-  features: string[];
-  basePrice: number;
-}
-
-export interface TechItem {
+export interface Package {
   name: string;
-  category: 'frontend' | 'backend' | 'tools' | 'mobile';
-  iconName: string;
-  level: number; // 0 to 100
-  color: string; // Tailwind accent color
+  // Precios en pesos uruguayos, sin IVA. Vacío = no aplica.
+  setup?: string;
+  monthly?: string;
+  includes: string;
+  condition?: string;
+  soon?: boolean;
 }
 
-export interface CalculatorStep {
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+export interface Module {
+  slug: ModuleSlug;
+  name: string;
+  // Una línea para el índice de la home.
+  line: string;
+  // Lo que se muestra a la derecha en el índice: "desde $12.900" o "a medida".
+  priceHint: string;
+  headline: string;
+  intro: string;
+  includes: string[];
+  packages?: Package[];
+  pricingNote: string;
+  extraNote?: string;
+  // Trabajos propios (proyectos y demos de Stony, no clientes).
+  work?: WorkItem[];
+  faqs: Faq[];
+  related: ModuleSlug[];
+  waMessage: string;
+}
+
+export interface WorkItem {
+  name: string;
+  // "Proyecto propio", "Demo", etc. Nunca un cliente que no aceptó aparecer.
+  kind: string;
+  text: string;
+  // Captura opcional en public/. Sin captura se muestra como tarjeta de texto.
+  image?: string;
+}
+
+export interface DemoProject {
   id: string;
   title: string;
-  description: string;
-  options: {
-    id: string;
-    label: string;
-    description: string;
-    cost: number;
-    icon: string;
-  }[];
+  niche: string;
+  image: string;
+  demoUrl: string;
 }

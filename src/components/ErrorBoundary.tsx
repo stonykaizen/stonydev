@@ -34,28 +34,23 @@ export default class ErrorBoundary extends Component<Props, State> {
           alignItems: 'center',
           justifyContent: 'center',
           gap: '16px',
-          background: '#030303',
+          background: '#0c1016',
           color: '#e2e8f0',
           fontFamily: 'Inter, system-ui, sans-serif',
           padding: '24px',
           textAlign: 'center',
         }}
       >
-        <span style={{ fontSize: '48px' }} aria-hidden="true">
-          ⚡
-        </span>
         <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#fff' }}>
           Algo salió mal al cargar la página
         </h1>
-        <p style={{ maxWidth: '440px', fontSize: '14px', color: '#94a3b8', lineHeight: 1.6 }}>
-          Recargá la página para intentarlo de nuevo. Si el problema sigue, escribinos directo y te
-          respondemos igual:
+        <p style={{ maxWidth: '440px', fontSize: '14px', color: '#a9b1bd', lineHeight: 1.6 }}>
+          Recargá la página para intentarlo de nuevo. Si el problema sigue, escribime directo y te
+          respondo igual:
         </p>
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
           <a
-            href={waLink(
-              '¡Hola StonyDev! Les escribo desde la web (tuve un problema para cargarla).'
-            )}
+            href={waLink('¡Hola Stony! Te escribo desde la web (tuve un problema para cargarla).')}
             style={{
               background: '#25D366',
               color: '#fff',

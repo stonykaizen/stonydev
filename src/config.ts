@@ -5,6 +5,9 @@ export const SITE = {
   email: 'stonykaizen@gmail.com',
   whatsappNumber: '59892375881',
   whatsappDisplay: '+598 92 375 881',
+  // ID del píxel de Meta. Se puede fijar acá o con la variable VITE_META_PIXEL_ID en Vercel.
+  // Mientras esté vacío, el sitio no carga nada de Meta.
+  metaPixelId: (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || '',
 } as const;
 
 // Genera un link de WhatsApp con mensaje precargado.
@@ -12,8 +15,7 @@ export function waLink(message: string): string {
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export const WA_DEFAULT_MESSAGE =
-  '¡Hola StonyDev! Vi su web y quiero hacerles una consulta sobre un proyecto.';
+export const WA_DEFAULT_MESSAGE = '¡Hola Stony! Vi tu web y quiero consultarte por un proyecto.';
 
 // El visitante pidió reducir el movimiento a nivel de sistema operativo.
 export function prefersReducedMotion(): boolean {

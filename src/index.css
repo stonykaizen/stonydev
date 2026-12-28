@@ -1,10 +1,54 @@
-/* Las fuentes se cargan desde index.html con preconnect (no bloquean el primer render). */
+/* Las fuentes se cargan desde cada HTML con preconnect (no bloquean el primer render). */
 @import 'tailwindcss';
 
+/* Identidad StonyDev: azul eléctrico, casi negro, blanco hueso y naranja de acento. */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0c1016;
+  --color-ink-2: #141a23;
+  --color-ink-3: #1d2531;
+  --color-line: #263040;
+  --color-bone: #f7f8f5;
+  --color-mute: #a9b1bd;
+  --color-volt: #0a3df0;
+  --color-volt-hi: #2f5cff;
+  --color-ember: #ffb25e;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  color-scheme: dark;
+  scrollbar-color: var(--color-line) var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings:
+    'ss01',
+    'tnum' 0;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-ember);
 }
 
 /* Las secciones ancladas dejan espacio para el navbar fijo al navegar */
@@ -12,65 +56,119 @@ section[id] {
   scroll-margin-top: 5.5rem;
 }
 
-/* Base style resets and customizations */
-body {
-  font-family: var(--font-sans);
-  background-color: #030303;
-  color: #ffffff;
-}
-
 h1,
 h2,
-h3,
-h4,
-.font-sans-display {
-  font-family: var(--font-display);
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.035em;
 }
 
-/* Immersive UI Specific Utility Classes */
-.glass {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Fila del índice de servicios: el relleno azul entra desde la izquierda con clip-path. */
+.module-row {
+  position: relative;
+  isolation: isolate;
 }
-
-.glow {
+.module-row::before {
+  content: '';
   position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
+  inset: 0;
+  z-index: -1;
+  background: var(--color-volt);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.6s var(--ease-out-expo);
+}
+.module-row:hover::before,
+.module-row:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+.module-row:hover .module-meta,
+.module-row:focus-visible .module-meta {
+  color: var(--color-bone);
+}
+.module-row .module-arrow {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.module-row:hover .module-arrow,
+.module-row:focus-visible .module-arrow {
+  transform: translateX(0.5rem) rotate(-45deg);
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+/* Barras del botón de sonido: quietas apagado, se mueven con sonido */
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.sound-bars i {
+  width: 2px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.sound-bars[data-on='true'] i {
+  animation: sound-bar 0.9s ease-in-out infinite alternate;
+}
+.sound-bars[data-on='true'] i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.sound-bars[data-on='true'] i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes sound-bar {
+  to {
+    height: 12px;
+  }
+}
+
+/* Grano fino sobre los videos para que se integren con el fondo */
+.video-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.mesh-1 {
-  width: 500px;
-  height: 500px;
-  background: rgba(37, 99, 235, 0.15);
+/* Vista previa en video que sigue al mouse sobre el índice de servicios */
+.module-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 22rem;
+  aspect-ratio: 16 / 10;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  opacity: 0;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+}
+@media (hover: none), (max-width: 767px) {
+  .module-preview {
+    display: none;
+  }
 }
 
-.mesh-2 {
-  width: 600px;
-  height: 600px;
-  background: rgba(139, 92, 246, 0.12);
-}
-
-.nav-dot {
-  width: 6px;
-  height: 6px;
-  background: #3b82f6;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #3b82f6;
-}
-
-/* Con movimiento reducido activo, las animaciones CSS (pulse, ping, spin,
-   transiciones) quedan prácticamente instantáneas. Las de GSAP se saltean
-   desde los componentes con prefersReducedMotion(). */
+/* Con movimiento reducido activo, las animaciones CSS quedan prácticamente instantáneas.
+   Las de GSAP se saltean desde los componentes con prefersReducedMotion(). */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

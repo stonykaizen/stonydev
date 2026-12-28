@@ -1,11 +1,11 @@
 {
-  "name": "StonyDev — Estudio de Desarrollo Web",
+  "name": "StonyDev — Soluciones digitales",
   "short_name": "StonyDev",
-  "description": "Estudio de desarrollo web de cuatro socios: UX/UI, datos, backend y fullstack con automatizaciones. Uruguay.",
+  "description": "Soluciones digitales en Uruguay: software a medida, páginas web, branding, redes y publicidad en Meta.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#030303",
-  "theme_color": "#030303",
+  "background_color": "#0c1016",
+  "theme_color": "#0c1016",
   "icons": [
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }

@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { resolve } from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
@@ -8,6 +9,15 @@ export default defineConfig(() => {
     plugins: [react(), tailwindcss()],
     build: {
       rollupOptions: {
+        // Sitio multipágina: la home y una página real por servicio (mejor para SEO y anuncios).
+        input: {
+          main: resolve(__dirname, 'index.html'),
+          software: resolve(__dirname, 'desarrollo-de-software/index.html'),
+          web: resolve(__dirname, 'paginas-web/index.html'),
+          branding: resolve(__dirname, 'branding/index.html'),
+          redes: resolve(__dirname, 'redes-sociales/index.html'),
+          publicidad: resolve(__dirname, 'publicidad/index.html'),
+        },
         output: {
           // Vendors estables en chunks propios: mejor caché entre deploys.
           manualChunks: {
