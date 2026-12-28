@@ -9,6 +9,7 @@ export default function Demos() {
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <h2
             id="demos-titulo"
+            data-reveal="lines"
             className="max-w-2xl text-3xl font-extrabold leading-[1.05] md:text-5xl"
           >
             Probá cómo se siente antes de pedirlo.

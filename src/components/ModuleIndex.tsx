@@ -70,6 +70,7 @@ export default function ModuleIndex({
       <div className="mx-auto max-w-7xl px-5 pt-20 md:px-8 md:pt-28">
         <h2
           id="servicios-titulo"
+          data-reveal="lines"
           className="max-w-3xl text-3xl font-extrabold leading-[1.05] md:text-5xl"
         >
           {title}
@@ -79,6 +80,7 @@ export default function ModuleIndex({
         {items.map((m) => (
           <li key={m.slug} className="border-b border-line first:border-t">
             <a
+              data-cursor="Ver"
               href={`/${m.slug}/`}
               onPointerEnter={() => show(m.slug)}
               onPointerLeave={hide}

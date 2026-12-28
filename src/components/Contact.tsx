@@ -37,7 +37,11 @@ export default function Contact({ preset }: { preset?: ModuleSlug }) {
     >
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
         <div>
-          <h2 id="contacto-titulo" className="text-4xl font-extrabold leading-[1.02] md:text-6xl">
+          <h2
+            id="contacto-titulo"
+            data-reveal="lines"
+            className="text-4xl font-extrabold leading-[1.02] md:text-6xl"
+          >
             Contame qué necesitás.
           </h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-bone/85">

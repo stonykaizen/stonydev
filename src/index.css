@@ -167,6 +167,45 @@ details[open] .faq-plus {
   }
 }
 
+/* Cursor propio (solo con mouse; el cursor del sistema sigue visible) */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 9999px;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-ember);
+}
+.cursor-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgb(247 248 245 / 0.5);
+  mix-blend-mode: difference;
+}
+.cursor-label {
+  font-size: 5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-bone);
+}
+
+/* Palabras huecas de la franja en movimiento */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(247 248 245 / 0.35);
+}
+
 /* Con movimiento reducido activo, las animaciones CSS quedan prácticamente instantáneas.
    Las de GSAP se saltean desde los componentes con prefersReducedMotion(). */
 @media (prefers-reduced-motion: reduce) {

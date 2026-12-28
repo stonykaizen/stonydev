@@ -23,7 +23,11 @@ export default function FaqList({
   return (
     <section id="preguntas" aria-labelledby="preguntas-titulo" className="border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-[1fr_1.6fr] md:px-8 md:py-28">
-        <h2 id="preguntas-titulo" className="text-3xl font-extrabold leading-[1.05] md:text-5xl">
+        <h2
+          id="preguntas-titulo"
+          data-reveal="lines"
+          className="text-3xl font-extrabold leading-[1.05] md:text-5xl"
+        >
           {title}
         </h2>
         <div className="divide-y divide-line border-y border-line">
