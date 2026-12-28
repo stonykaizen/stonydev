@@ -49,12 +49,16 @@ export default function Home() {
         .from('.hero-scroll', { opacity: 0, duration: 0.6 }, '-=0.4');
 
       const st = { trigger: hero.current, start: 'top top', end: 'bottom top', scrub: true };
-      gsap.to('.hero-frame', {
-        clipPath: 'inset(6% 4% 10% 4% round 28px)',
-        ease: 'none',
-        immediateRender: false,
-        scrollTrigger: st,
-      });
+      // Recortar el marco con el scroll se ve bien con mouse, pero en el celular
+      // obliga a repintar todo el video en cada cuadro y traba el scroll.
+      if (!window.matchMedia('(pointer: coarse)').matches) {
+        gsap.to('.hero-frame', {
+          clipPath: 'inset(6% 4% 10% 4% round 28px)',
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: st,
+        });
+      }
       gsap.to('.hero-video', { yPercent: 12, opacity: 0.35, ease: 'none', scrollTrigger: st });
       gsap.to('.hero-content', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: st });
       gsap.to('.hero-scroll-line', {

@@ -1,18 +1,24 @@
 import { ModuleSlug } from '../types';
 
 // Videos generados con ElevenLabs y optimizados para web (sin audio, en bucle).
-// Cada uno tiene webm (liviano), mp4 (compatibilidad) y un póster que se ve
-// mientras carga o cuando la persona prefiere menos movimiento.
+// Cada uno tiene webm (liviano), mp4 (compatibilidad) y un póster que queda
+// siempre debajo: se ve mientras carga, si el video falla o con menos movimiento.
+// En el celular se usa una versión más chica (720 px, H.264): pesa un tercio y
+// el teléfono la decodifica sin trabarse.
 export interface VideoSrc {
   webm: string;
   mp4: string;
+  mobileMp4: string;
   poster: string;
+  mobilePoster: string;
 }
 
 const v = (name: string): VideoSrc => ({
   webm: `/media/${name}.webm`,
   mp4: `/media/${name}.mp4`,
-  poster: `/media/${name}.jpg`,
+  mobileMp4: `/media/${name}-m.mp4`,
+  poster: `/media/${name}.webp`,
+  mobilePoster: `/media/${name}-m.webp`,
 });
 
 export const HERO_VIDEO = v('hero');

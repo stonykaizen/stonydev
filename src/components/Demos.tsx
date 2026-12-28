@@ -34,6 +34,9 @@ export default function Demos() {
                     src={d.image}
                     alt={`Vista de la demo ${d.title}`}
                     loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={500}
                     className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
                   />
                 </div>
