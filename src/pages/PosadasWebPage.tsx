@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import {
@@ -19,14 +19,15 @@ import FloatingWhatsApp from '../components/FloatingWhatsApp';
 import Cursor from '../components/Cursor';
 import Reveals from '../components/Reveals';
 import { getModule } from '../modules';
-import { prefersReducedMotion, SITE, waLink } from '../config';
-import { track } from '../lib/pixel';
-import { Faq, Package } from '../types';
+import { prefersReducedMotion, waLink } from '../config';
+import NicheContact from '../components/NicheContact';
+import { Faq } from '../types';
 
-// Página solo para posadas y cabañas (enlace de la bio de @stonydev.posadas).
+// /posadas/web/: oferta de web para posadas y cabañas (ver src/niches.ts).
 // Todo lo inventado (demos, consulta y panel de ejemplo) se marca como ejemplo.
 
-const WA_MESSAGE = '¡Hola Stony! Vi la página para posadas y quiero consultarte por mi lugar.';
+const WA_MESSAGE =
+  '¡Hola Stony! Vi la página de web para posadas y quiero consultarte por mi lugar.';
 
 const PAINS = [
   {
@@ -125,7 +126,7 @@ const FAQS: Faq[] = [
   },
   {
     q: '¿También me podés llevar el Instagram?',
-    a: 'Sí. Con el plan Presencia armo el calendario del mes, diseño 8 publicaciones de imagen o carrusel y las publico en Instagram y Facebook. Vos aprobás antes y al final del mes te paso un informe simple.',
+    a: 'Sí, es otro servicio: armo y publico las publicaciones del mes en Instagram y Facebook, y vos aprobás antes. Está en la página de redes para posadas.',
   },
   {
     q: '¿Se ve bien en el celular?',
@@ -133,18 +134,11 @@ const FAQS: Faq[] = [
   },
 ];
 
-export default function PosadasPage() {
+export default function PosadasWebPage() {
   const root = useRef<HTMLDivElement>(null);
-  // Precios tomados de modules.ts, así no hay dos versiones distintas.
-  const redes = getModule('redes-sociales');
+  // Precio tomado de modules.ts, así no hay dos versiones distintas.
   const webPlan = getModule('paginas-web').packages?.find((p) => p.name.includes('posadas'));
-  const redesPlan = redes.packages?.find((p) => p.name === 'Presencia');
-  const plans: { label: string; pkg: Package; note?: string }[] = [
-    ...(redesPlan
-      ? [{ label: 'Instagram y Facebook de tu posada', pkg: redesPlan, note: redes.extraNote }]
-      : []),
-    ...(webPlan ? [{ label: 'Web propia', pkg: webPlan }] : []),
-  ];
+  const plans = webPlan ? [{ label: 'Web propia', pkg: webPlan }] : [];
 
   useGSAP(
     () => {
@@ -234,14 +228,14 @@ export default function PosadasPage() {
           <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-[1.15fr_1fr]">
             <div>
               <a
-                href="/paginas-web/"
+                href="/posadas/"
                 className="inline-flex items-center gap-1.5 text-sm text-mute transition-colors hover:text-bone"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Páginas web
+                Posadas y cabañas
               </a>
               <p className="hero-eyebrow mt-8 text-lg font-bold text-ember">
-                Para posadas y cabañas de Uruguay
+                Web para posadas y cabañas
               </p>
               <h1
                 id="posadas-titulo"
@@ -258,7 +252,7 @@ export default function PosadasPage() {
                   href={waLink(WA_MESSAGE)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-track="Posadas hero"
+                  data-track="Posadas · Web hero"
                   data-magnetic
                   className="hero-cta inline-flex items-center gap-2 rounded-full bg-ember px-7 py-4 text-lg font-bold text-ink transition-colors hover:bg-bone"
                 >
@@ -472,10 +466,10 @@ export default function PosadasPage() {
               data-reveal="lines"
               className="text-3xl font-extrabold leading-[1.05] md:text-5xl"
             >
-              Precios
+              Precio
             </h2>
             <ul className="plans mt-10 divide-y divide-line border-y border-line">
-              {plans.map(({ label, pkg, note }) => (
+              {plans.map(({ label, pkg }) => (
                 <li
                   key={pkg.name}
                   className="plan-row grid gap-4 py-8 md:grid-cols-[1fr_1.4fr_auto] md:items-start md:gap-10"
@@ -496,7 +490,6 @@ export default function PosadasPage() {
                   <div>
                     <p className="max-w-[52ch] leading-relaxed text-mute">{pkg.includes}</p>
                     {pkg.condition && <p className="mt-2 text-sm text-bone">{pkg.condition}</p>}
-                    {note && <p className="mt-2 text-sm text-ember">{note}</p>}
                   </div>
                   <div className="tabular md:text-right">
                     {pkg.setup && (
@@ -523,12 +516,11 @@ export default function PosadasPage() {
               ))}
             </ul>
             <p className="mt-6 max-w-[65ch] text-sm leading-relaxed text-mute">
-              Precios en pesos uruguayos, sin IVA. La mensualidad de la web se cobra desde el mes en
-              que se publica. La inversión en anuncios no está incluida. Si querés la web, escribime
-              y te aviso apenas esté lista para arrancar.
+              Precios en pesos uruguayos, sin IVA. La mensualidad se cobra desde el mes en que se
+              publica la web. Escribime y te aviso apenas esté lista para arrancar.
             </p>
 
-            <h3 className="mt-16 text-xl font-bold">Más adelante en la web</h3>
+            <h3 className="mt-16 text-xl font-bold">Más adelante</h3>
             <ul data-reveal="stagger" className="mt-5 grid gap-x-10 sm:grid-cols-2">
               {LATER.map((item) => (
                 <li
@@ -544,7 +536,18 @@ export default function PosadasPage() {
         </section>
 
         <FaqList faqs={FAQS} />
-        <PosadaContact />
+        <NicheContact
+          title="Contame de tu posada."
+          source="Posadas · Web"
+          waMessage={WA_MESSAGE}
+          placeLabel="Nombre de la posada o las cabañas"
+          unitsLabel="Cabañas o habitaciones"
+          interests={[
+            'Web con consultas por WhatsApp',
+            'Que me avises cuando esté el panel',
+            'No sé todavía',
+          ]}
+        />
       </main>
       <Footer />
       <FloatingWhatsApp message={WA_MESSAGE} />
@@ -642,146 +645,5 @@ function RiverArt() {
         <rect x="250" y="306" width="4" height="40" />
       </g>
     </svg>
-  );
-}
-
-// Formulario: arma el mensaje con los datos de la posada y abre WhatsApp. No guarda nada.
-function PosadaContact() {
-  const formId = useId();
-  const [name, setName] = useState('');
-  const [place, setPlace] = useState('');
-  const [town, setTown] = useState('');
-  const [units, setUnits] = useState('');
-  const [interest, setInterest] = useState('Web con consultas por WhatsApp');
-  const [error, setError] = useState('');
-
-  const onSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !place.trim()) {
-      setError('Contame tu nombre y cómo se llama tu lugar, así te respondo con algo concreto.');
-      return;
-    }
-    setError('');
-    const lines = [
-      `¡Hola Stony! Soy ${name.trim()}.`,
-      `Lugar: ${place.trim()}`,
-      town.trim() ? `Localidad: ${town.trim()}` : '',
-      units.trim() ? `Cabañas o habitaciones: ${units.trim()}` : '',
-      `Me interesa: ${interest}`,
-    ].filter(Boolean);
-    track('Lead', { content_name: 'Posadas' });
-    window.open(waLink(lines.join('\n')), '_blank', 'noopener,noreferrer');
-  };
-
-  const field =
-    'w-full rounded-xl border border-line bg-ink-2 px-4 py-3 text-bone placeholder:text-mute/70 transition-colors focus:border-ember focus:outline-none';
-
-  return (
-    <section
-      id="contacto"
-      aria-labelledby="contacto-titulo"
-      className="border-t border-line bg-volt"
-    >
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
-        <div>
-          <h2
-            id="contacto-titulo"
-            data-reveal="lines"
-            className="text-4xl font-extrabold leading-[1.02] md:text-6xl"
-          >
-            Contame de tu posada.
-          </h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-bone/85">
-            Te respondo yo, en el día. Si preferís ir directo, escribime por WhatsApp.
-          </p>
-          <a
-            href={waLink(WA_MESSAGE)}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-track="Posadas contacto"
-            className="tabular mt-8 inline-flex items-center gap-2 rounded-full bg-bone px-6 py-3.5 font-bold text-ink transition-colors hover:bg-ember"
-          >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            {SITE.whatsappDisplay}
-          </a>
-        </div>
-
-        <form
-          onSubmit={onSubmit}
-          noValidate
-          aria-describedby={error ? `${formId}-error` : undefined}
-          className="rounded-2xl bg-ink p-6 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] md:p-8"
-        >
-          <div className="grid gap-5">
-            <label className="grid gap-2 text-sm font-bold">
-              Tu nombre
-              <input
-                className={field}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                autoComplete="name"
-                placeholder="Cómo te llamo"
-              />
-            </label>
-            <label className="grid gap-2 text-sm font-bold">
-              Nombre de la posada o las cabañas
-              <input
-                className={field}
-                value={place}
-                onChange={(e) => setPlace(e.target.value)}
-                placeholder="Cómo se llama tu lugar"
-              />
-            </label>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className="grid gap-2 text-sm font-bold">
-                Localidad
-                <input
-                  className={field}
-                  value={town}
-                  onChange={(e) => setTown(e.target.value)}
-                  autoComplete="address-level2"
-                  placeholder="Dónde queda"
-                />
-              </label>
-              <label className="grid gap-2 text-sm font-bold">
-                Cabañas o habitaciones
-                <input
-                  className={field}
-                  value={units}
-                  onChange={(e) => setUnits(e.target.value)}
-                  inputMode="numeric"
-                  placeholder="Cuántas tenés"
-                />
-              </label>
-            </div>
-            <label className="grid gap-2 text-sm font-bold">
-              Qué te interesa
-              <select
-                className={field}
-                value={interest}
-                onChange={(e) => setInterest(e.target.value)}
-              >
-                <option>Web con consultas por WhatsApp</option>
-                <option>Que me manejes el Instagram y Facebook</option>
-                <option>Que me avises cuando esté el panel</option>
-                <option>No sé todavía</option>
-              </select>
-            </label>
-            {error && (
-              <p id={`${formId}-error`} role="alert" className="text-sm text-ember">
-                {error}
-              </p>
-            )}
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-ember px-6 py-3.5 font-bold text-ink transition-colors hover:bg-bone"
-            >
-              Enviar por WhatsApp
-              <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
   );
 }
