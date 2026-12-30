@@ -17,6 +17,10 @@ export default defineConfig(() => {
           branding: resolve(__dirname, 'branding/index.html'),
           redes: resolve(__dirname, 'redes-sociales/index.html'),
           publicidad: resolve(__dirname, 'publicidad/index.html'),
+          posadas: resolve(__dirname, 'posadas/index.html'),
+          posadasWeb: resolve(__dirname, 'posadas/web/index.html'),
+          posadasRedes: resolve(__dirname, 'posadas/redes/index.html'),
+          posadasAnuncios: resolve(__dirname, 'posadas/anuncios/index.html'),
         },
         output: {
           // Vendors estables en chunks propios: mejor caché entre deploys.

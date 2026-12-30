@@ -8,6 +8,9 @@ export const SITE = {
   // ID del píxel de Meta. Se puede fijar acá o con la variable VITE_META_PIXEL_ID en Vercel.
   // Mientras esté vacío, el sitio no carga nada de Meta.
   metaPixelId: (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() || '',
+  // ID de medición de Google Analytics 4 (G-XXXXXXX), con la variable VITE_GA_MEASUREMENT_ID
+  // en Vercel. Mientras esté vacío, el sitio no carga nada de Google.
+  gaMeasurementId: (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim() || '',
 } as const;
 
 // Genera un link de WhatsApp con mensaje precargado.

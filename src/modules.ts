@@ -243,7 +243,7 @@ export const MODULES: Module[] = [
     slug: 'publicidad',
     name: 'Publicidad en Meta',
     line: 'Anuncios en Instagram y Facebook, con medición y ajustes semanales.',
-    priceHint: 'A medida',
+    priceHint: 'Desde $4.900/mes',
     headline: 'Anuncios en Instagram y Facebook para llegar a quien te puede comprar.',
     intro:
       'Defino el público, preparo los anuncios, dejo la medición funcionando y ajusto cada semana según lo que pasa. Sabés en qué se gasta cada peso.',
@@ -255,8 +255,17 @@ export const MODULES: Module[] = [
       'Revisión y ajustes cada semana',
       'Informe mensual claro, sin jerga',
     ],
+    packages: [
+      {
+        name: 'Una campaña',
+        monthly: '$4.900',
+        includes:
+          'Una campaña en Instagram y Facebook: anuncios en imagen o video vertical, píxel y medición, ajustes cada semana e informe mensual.',
+        condition: 'Mínimo 3 meses. La inversión en anuncios va aparte.',
+      },
+    ],
     pricingNote:
-      'La gestión se cotiza a medida según cuánto vas a invertir. La inversión en anuncios la pagás vos directo a Meta, sin intermediarios.',
+      'Precios en pesos uruguayos, sin IVA. La inversión en anuncios no está incluida: la pagás vos directo a Meta, sin intermediarios. Con más de una campaña te paso un precio cerrado.',
     work: [
       {
         name: 'Hora azul',
