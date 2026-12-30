@@ -21,7 +21,7 @@ import Reveals from '../components/Reveals';
 import { getModule } from '../modules';
 import { prefersReducedMotion, SITE, waLink } from '../config';
 import { track } from '../lib/pixel';
-import { Faq } from '../types';
+import { Faq, Package } from '../types';
 
 // Página solo para posadas y cabañas (enlace de la bio de @stonydev.posadas).
 // Todo lo inventado (demos, consulta y panel de ejemplo) se marca como ejemplo.
@@ -124,6 +124,10 @@ const FAQS: Faq[] = [
     a: 'Sí. La mensualidad incluye hasta 2 cambios chicos por mes, como actualizar precios de temporada o cambiar fotos.',
   },
   {
+    q: '¿También me podés llevar el Instagram?',
+    a: 'Sí. Con el plan Presencia armo el calendario del mes, diseño 8 publicaciones de imagen o carrusel y las publico en Instagram y Facebook. Vos aprobás antes y al final del mes te paso un informe simple.',
+  },
+  {
     q: '¿Se ve bien en el celular?',
     a: 'Sí, se arma primero para el celular, que es desde donde mira casi todo el mundo. Podés probarlo ahora en cualquiera de las demos.',
   },
@@ -131,7 +135,16 @@ const FAQS: Faq[] = [
 
 export default function PosadasPage() {
   const root = useRef<HTMLDivElement>(null);
-  const plan = getModule('paginas-web').packages?.find((p) => p.name.includes('posadas'));
+  // Precios tomados de modules.ts, así no hay dos versiones distintas.
+  const redes = getModule('redes-sociales');
+  const webPlan = getModule('paginas-web').packages?.find((p) => p.name.includes('posadas'));
+  const redesPlan = redes.packages?.find((p) => p.name === 'Presencia');
+  const plans: { label: string; pkg: Package; note?: string }[] = [
+    ...(redesPlan
+      ? [{ label: 'Instagram y Facebook de tu posada', pkg: redesPlan, note: redes.extraNote }]
+      : []),
+    ...(webPlan ? [{ label: 'Web propia', pkg: webPlan }] : []),
+  ];
 
   useGSAP(
     () => {
@@ -198,7 +211,8 @@ export default function PosadasPage() {
         clipPath: 'inset(0 100% 0 0)',
         duration: 1.1,
         ease: 'expo.out',
-        scrollTrigger: { trigger: '.plan-row', start: 'top 82%', once: true },
+        stagger: 0.12,
+        scrollTrigger: { trigger: '.plans', start: 'top 82%', once: true },
       });
     },
     { scope: root }
@@ -450,65 +464,84 @@ export default function PosadasPage() {
           </div>
         </section>
 
-        {/* Precio */}
-        {plan && (
-          <section aria-labelledby="precio-titulo" className="border-t border-line bg-ink-2">
-            <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-              <h2
-                id="precio-titulo"
-                data-reveal="lines"
-                className="text-3xl font-extrabold leading-[1.05] md:text-5xl"
-              >
-                Precio
-              </h2>
-              <div className="plan-row mt-10 grid gap-4 border-y border-line py-8 md:grid-cols-[1fr_1.4fr_auto] md:items-start md:gap-10">
-                <h3 className="flex flex-wrap items-center gap-3 text-2xl font-bold">
-                  {plan.name}
-                  {plan.soon && (
-                    <span className="rounded-full border border-ember px-2.5 py-0.5 text-xs font-bold text-ember">
-                      Próximamente
-                    </span>
-                  )}
-                </h3>
-                <div>
-                  <p className="max-w-[52ch] leading-relaxed text-mute">{plan.includes}</p>
-                  {plan.condition && <p className="mt-2 text-sm text-bone">{plan.condition}</p>}
-                </div>
-                <div className="tabular md:text-right">
-                  {plan.setup && (
-                    <p className="text-3xl font-extrabold tracking-[-0.03em]">
-                      {plan.setup}
-                      <span className="ml-1.5 text-sm font-bold text-mute">armado</span>
+        {/* Precios */}
+        <section aria-labelledby="precio-titulo" className="border-t border-line bg-ink-2">
+          <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+            <h2
+              id="precio-titulo"
+              data-reveal="lines"
+              className="text-3xl font-extrabold leading-[1.05] md:text-5xl"
+            >
+              Precios
+            </h2>
+            <ul className="plans mt-10 divide-y divide-line border-y border-line">
+              {plans.map(({ label, pkg, note }) => (
+                <li
+                  key={pkg.name}
+                  className="plan-row grid gap-4 py-8 md:grid-cols-[1fr_1.4fr_auto] md:items-start md:gap-10"
+                >
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-mute">
+                      {label}
                     </p>
-                  )}
-                  {plan.monthly && (
-                    <p className="mt-1 text-lg font-bold text-mute">
-                      + {plan.monthly}
-                      <span className="ml-1.5 text-sm font-bold text-mute">por mes</span>
-                    </p>
-                  )}
-                </div>
-              </div>
-              <p className="mt-6 max-w-[65ch] text-sm leading-relaxed text-mute">
-                Precios en pesos uruguayos, sin IVA. La mensualidad se cobra desde el mes en que se
-                publica la web. Escribime y te aviso apenas esté lista para arrancar.
-              </p>
+                    <h3 className="mt-2 flex flex-wrap items-center gap-3 text-2xl font-bold">
+                      {pkg.name}
+                      {pkg.soon && (
+                        <span className="rounded-full border border-ember px-2.5 py-0.5 text-xs font-bold text-ember">
+                          Próximamente
+                        </span>
+                      )}
+                    </h3>
+                  </div>
+                  <div>
+                    <p className="max-w-[52ch] leading-relaxed text-mute">{pkg.includes}</p>
+                    {pkg.condition && <p className="mt-2 text-sm text-bone">{pkg.condition}</p>}
+                    {note && <p className="mt-2 text-sm text-ember">{note}</p>}
+                  </div>
+                  <div className="tabular md:text-right">
+                    {pkg.setup && (
+                      <p className="text-3xl font-extrabold tracking-[-0.03em]">
+                        {pkg.setup}
+                        <span className="ml-1.5 text-sm font-bold text-mute">armado</span>
+                      </p>
+                    )}
+                    {pkg.monthly && (
+                      <p
+                        className={
+                          pkg.setup
+                            ? 'mt-1 text-lg font-bold text-mute'
+                            : 'text-3xl font-extrabold tracking-[-0.03em]'
+                        }
+                      >
+                        {pkg.setup ? '+ ' : ''}
+                        {pkg.monthly}
+                        <span className="ml-1.5 text-sm font-bold text-mute">por mes</span>
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 max-w-[65ch] text-sm leading-relaxed text-mute">
+              Precios en pesos uruguayos, sin IVA. La mensualidad de la web se cobra desde el mes en
+              que se publica. La inversión en anuncios no está incluida. Si querés la web, escribime
+              y te aviso apenas esté lista para arrancar.
+            </p>
 
-              <h3 className="mt-16 text-xl font-bold">Más adelante</h3>
-              <ul data-reveal="stagger" className="mt-5 grid gap-x-10 sm:grid-cols-2">
-                {LATER.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-3 border-b border-line py-4 leading-snug text-mute"
-                  >
-                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-mute" aria-hidden="true" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
+            <h3 className="mt-16 text-xl font-bold">Más adelante en la web</h3>
+            <ul data-reveal="stagger" className="mt-5 grid gap-x-10 sm:grid-cols-2">
+              {LATER.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 border-b border-line py-4 leading-snug text-mute"
+                >
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-mute" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <FaqList faqs={FAQS} />
         <PosadaContact />
@@ -729,6 +762,7 @@ function PosadaContact() {
                 onChange={(e) => setInterest(e.target.value)}
               >
                 <option>Web con consultas por WhatsApp</option>
+                <option>Que me manejes el Instagram y Facebook</option>
                 <option>Que me avises cuando esté el panel</option>
                 <option>No sé todavía</option>
               </select>
