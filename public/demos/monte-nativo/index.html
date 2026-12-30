@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabañas Monte Nativo · Demo de StonyDev</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anim');setTimeout(()=>{if(!window.gsap)document.documentElement.classList.remove('anim')},3500)}</script>
+<style>
+:root{color-scheme:dark;--fh:'Cormorant Garamond',Georgia,serif;--fb:Manrope,system-ui,sans-serif;--hw:600;
+--bg:#0e1f17;--ink:#ecf2e8;--soft:#a9bba9;--card:#152a20;--line:#2a4434;--alt:#12261c;
+--a:#1c3a2a;--aInk:#ecf2e8;--a2:#0a1711;--acc:#c6e55a;--accInk:#0e1f17;--locSoft:#a9bba9;
+--ctaBg:#c6e55a;--ctaInk:#0e1f17;--r:3px;--rb:3px;--wa:#1fa855;--ease:cubic-bezier(.16,1,.3,1)}
+.anim [data-a]{visibility:hidden}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--hw,700);line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:22px;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:60ch;margin-top:12px;font-size:17px}
+.sample{font-size:13px;color:var(--soft);margin-top:10px}
+button,.btn{font:600 16px/1 var(--fb);border:0;border-radius:var(--rb);min-height:48px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.track:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);color:var(--accInk)}
+.primary:hover{filter:brightness(.93)}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.wa{background:var(--wa);color:#fff}
+.demo{background:#000;color:#fff;font-size:13px;padding:9px max(5vw,16px);text-align:center}
+.demo b{color:#ffb25e;font-weight:600}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:var(--hw,700) 21px var(--fh);text-decoration:none;margin-right:auto}
+.links{display:flex;gap:22px}
+.links a{text-decoration:none;color:var(--soft);font-weight:500}
+.links a:hover{color:var(--ink)}
+nav .primary{min-height:44px;padding:0 18px}
+@media(max-width:760px){.links{display:none}}
+.hero{position:relative}
+.hero h1{font-size:clamp(40px,6.2vw,70px)}
+.book{background:var(--card);color:var(--ink);border-radius:var(--r);padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.book h3{margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-bottom:12px}
+input,select{width:100%;font:16px var(--fb);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:calc(var(--r) * .55);min-height:46px;padding:8px 12px;margin-top:5px}
+.est{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:12px;margin:4px 0 14px;font-size:15px;color:var(--soft)}
+.est strong{font-size:22px;color:var(--ink);font-family:var(--fh)}
+.book button{width:100%}
+.facts{background:var(--a);color:var(--aInk);padding-block:22px}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fact{display:flex;gap:12px;align-items:center;font-weight:500}
+.fact svg{flex:none;width:34px;height:34px}
+@media(max-width:860px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cabins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.cab{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.cab .pic{aspect-ratio:16/10;background:var(--a)}
+.cab .pic svg{width:100%;height:100%}
+.cab .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cap{color:var(--soft);font-size:15px}
+.cab ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.cab li{display:flex;gap:8px}
+.cab li::before{content:"";flex:none;width:7px;height:7px;border-radius:var(--dot,50%);background:var(--acc);margin-top:9px}
+.price{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price b{font:700 26px var(--fh)}
+.price span{color:var(--soft);font-size:14px}
+@media(max-width:960px){.cabins{grid-template-columns:minmax(0,1fr)}.cab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.cab .pic{aspect-ratio:auto;min-height:100%}}
+@media(max-width:600px){.cab{display:flex}.cab .pic{aspect-ratio:16/10}}
+.gal{background:var(--alt)}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;padding:0;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:12px;scrollbar-width:thin}
+.slide{flex:0 0 min(78%,520px);scroll-snap-align:start;margin:0}
+.slide svg{width:100%;aspect-ratio:4/3;border-radius:var(--r)}
+.slide figcaption{margin-top:10px;font-weight:500}
+.loc{background:var(--a2);color:#fff}
+.loc .lead,.loc .sample{color:var(--locSoft)}
+.dist{display:grid;gap:14px;margin-top:28px;max-width:760px}
+.d{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 72px;gap:14px;align-items:center}
+.bar{height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.d em{font-style:normal;font-weight:600;text-align:right}
+@media(max-width:600px){.d{grid-template-columns:minmax(0,1fr) 64px}.d .bar{grid-column:1/-1;grid-row:2}}
+.loc .ghost{margin-top:28px}
+.faq{max-width:820px;margin-top:26px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc2,var(--acc));font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 18px;color:var(--soft);max-width:65ch}
+.cta{background:var(--ctaBg);color:var(--ctaInk);text-align:center}
+.cta p{margin:12px auto 24px;max-width:48ch;font-size:18px}
+footer{background:var(--a2);color:var(--locSoft);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer b{color:#fff;display:block;margin-bottom:6px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+.sd{background:#0c1016;color:#f7f8f5;padding:22px max(5vw,16px)}
+.sd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sd p{color:#b9c0c9;font-size:15px}
+.sd strong{color:#ffb25e}
+.sd a.btn{background:#0a3df0;color:#fff;border-radius:999px}
+.float{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;padding:0;border-radius:50%;background:var(--wa);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.float svg{width:30px;height:30px}
+dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 32px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,12,16,.6)}
+.dh{background:#0d5c47;color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+.dh .av{width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font:700 18px var(--fh)}
+.dh small{display:block;opacity:.8;font-size:13px}
+.chat{background:light-dark(#efe7dc,#0e2229);padding:20px;min-height:150px}
+.bub{background:light-dark(#d9fdd3,#14533f);color:light-dark(#111,#eef);border-radius:12px 12px 2px 12px;padding:12px 14px;margin-left:auto;max-width:92%;white-space:pre-line;font-size:15px}
+.dbody{padding:18px 20px 20px;display:grid;gap:12px}
+.dbody p{font-size:14px;color:var(--soft)}
+.dbtns{display:flex;gap:10px;flex-wrap:wrap}
+.dbtns button{flex:1}
+.pw{position:relative;overflow:hidden;width:100%;height:100%;background:var(--a2)}
+.pw .ph{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover}
+.pz{overflow:hidden;width:100%;height:100%}
+.pz img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.cab{transition:box-shadow .35s var(--ease),border-color .35s}
+.cab:hover{box-shadow:0 22px 48px rgba(0,0,0,.16);border-color:transparent}
+.cab:hover .pz img,.mosaic figure:hover .pz img{transform:scale(1.05)}
+.cab .pic{overflow:hidden}
+button,.btn{transition:filter .15s,transform .15s var(--ease),background-color .2s}
+button:active,.btn:active{transform:scale(.97)}
+nav{transition:box-shadow .3s}
+nav.sc{box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.mosaic{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px;height:clamp(420px,52vw,640px)}
+.mosaic figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:var(--a)}
+.mosaic figure:first-child{grid-row:1/3}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-weight:600;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+@media(max-width:700px){.mosaic{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto}.mosaic figure:first-child{grid-row:auto}.mosaic figure{aspect-ratio:4/3}}
+.hero.center>.pw{position:absolute;inset:0}
+.hero.center>.pw::after{content:"";position:absolute;inset:0;background:var(--heroShade,linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.15) 40%,rgba(0,0,0,.45)))}
+.hero.center h1,.hero.center .lead{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero.split .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(760px,92vh)}
+.hero.split .txt{padding:clamp(40px,6vw,80px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:0}
+.hero.split .txt h1{max-width:11ch}
+.hero.split .book{margin-top:28px;max-width:520px}
+.hero.split .art svg{width:100%;height:100%}
+.hero.split .art{position:relative;min-height:100%}
+.hero.split .art .pw{position:absolute;inset:0}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}
+@media(max-width:900px){.hero.split .in{grid-template-columns:minmax(0,1fr);min-height:0}.hero.split .art{order:-1;height:clamp(240px,52vw,380px)}}
+.hero h1{font-size:clamp(46px,7vw,84px);line-height:.98}
+h2{font-size:clamp(36px,5vw,58px)}
+h3{font-size:28px}
+.price b,.est strong{font-size:30px}
+.hero.split .txt{background:#0e1f17}
+.book{box-shadow:none;border:1px solid var(--line)}
+.cta .wa{background:#0e1f17;color:#ecf2e8}
+</style>
+</head>
+<body>
+<!-- Banner StonyDev: atribución de la demo -->
+<div style="position:relative;z-index:999;background:#0c1016;color:#f7f8f5;font-family:system-ui,sans-serif;font-size:13px;line-height:1.3;padding:9px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center"><span>Ejemplo: negocio inventado, con datos y fotos de muestra. Demo hecha por <a href="https://stonydev.com/posadas/" style="color:#ffb25e;font-weight:700;text-decoration:none">StonyDev</a></span><a href="https://wa.me/59892375881?text=%C2%A1Hola%20Stony%21%20Vi%20la%20demo%20de%20Caba%C3%B1as%20Monte%20Nativo%20y%20quiero%20una%20web%20as%C3%AD%20para%20mi%20posada." target="_blank" rel="noopener" style="background:#25D366;color:#0c1016;font-weight:700;text-decoration:none;padding:5px 12px;border-radius:99px;white-space:nowrap">Quiero una así</a></div>
+
+<div class="demo"><b>Demo de StonyDev.</b> Cabañas Monte Nativo es un negocio inventado; precios y datos son de ejemplo, y las fotos y el video están generados con IA.</div>
+
+<nav aria-label="Principal"><div class="wrap">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3L7 22h7L6 34h28l-8-12h7z" fill="#c6e55a"/><rect x="18" y="34" width="4" height="5" fill="#c6e55a"/></svg>Monte Nativo</a>
+  <div class="links"><a href="#cabanas">Cabañas</a><a href="#galeria">Galería</a><a href="#ubicacion">Ubicación</a><a href="#preguntas">Preguntas</a></div>
+  <a class="btn primary" href="#reservar">Reservar</a>
+</div></nav>
+
+<header class="hero split" id="top"><div class="in"><div class="txt"><h1 data-a>Tres cabañas escondidas en el monte</h1><p class="lead" data-a>Estufa a leña, tina caliente en el deck y un sendero propio hasta el arroyo, a diez minutos de Carmelo. Elegí fechas y te contestamos por WhatsApp.</p><form class="book" id="reservar" novalidate data-a>
+      <h3>Consultá disponibilidad</h3>
+      <div class="fields">
+        <label for="in">Llegada<input type="date" id="in" required></label>
+        <label for="out">Salida<input type="date" id="out" required></label>
+        <label for="hues">Huéspedes<select id="hues"></select></label>
+        <label for="cab">Cabaña<select id="cab"></select></label>
+      </div>
+      <div class="foot">
+        <div class="est"><span id="noches">2 noches</span><strong id="total">—</strong></div>
+        <button type="submit" class="wa"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>Consultar por WhatsApp</button>
+      </div>
+      <p class="sample">Precio estimado con tarifas de ejemplo.</p>
+    </form></div><div class="art" data-a><div class="pw" data-a><video class="ph" src="img/portada.mp4" poster="img/portada.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div></div></div></header>
+
+<section class="facts" aria-label="Lo esencial"><div class="wrap" id="facts"></div></section>
+
+<section class="band" id="cabanas"><div class="wrap">
+  <h2>Cada cabaña con su rincón de monte</h2>
+  <p class="lead">Todas con ropa de cama, leña, wifi y canasta de desayuno. Precios por noche para la ocupación indicada.</p>
+  <div class="cabins" id="cabins"></div>
+  <p class="sample">Tarifas y comodidades de ejemplo para esta demo.</p>
+</div></section>
+
+<section class="band gal" id="galeria"><div class="wrap">
+  <h2>Lo que te espera</h2><p class="lead">En la versión real van las fotos del lugar. Estas son de muestra, generadas para la demo.</p>
+  <div class="mosaic"><figure><div class="pz"><img src="img/galeria-1.webp" alt="El sendero hasta el arroyo" loading="lazy" decoding="async"></div><figcaption>El sendero hasta el arroyo</figcaption></figure><figure><div class="pz"><img src="img/galeria-2.webp" alt="Fogón al caer la tarde" loading="lazy" decoding="async"></div><figcaption>Fogón al caer la tarde</figcaption></figure><figure><div class="pz"><img src="img/galeria-3.webp" alt="El deck y la tina al anochecer" loading="lazy" decoding="async"></div><figcaption>El deck y la tina al anochecer</figcaption></figure></div>
+</div></section>
+
+<section class="band loc" id="ubicacion"><div class="wrap">
+  <h2>Lejos del ruido, cerca de Carmelo</h2>
+  <p class="lead">Entre talas, coronillas y ceibos, en las afueras de Carmelo. Minutos en auto desde las cabañas:</p>
+  <div class="dist" id="dist"></div>
+  <p class="sample">Distancias de ejemplo, porque el lugar es inventado.</p>
+  <a class="btn ghost" href="https://www.google.com/maps/search/Carmelo%2C%20Colonia%2C%20Uruguay" target="_blank" rel="noopener">Ver Carmelo en Google Maps</a>
+</div></section>
+
+<section class="band" id="preguntas"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <div class="faq" id="faq"></div>
+  <p class="sample">Políticas de ejemplo para esta demo.</p>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <h2>¿Te hace falta desconectar?</h2>
+  <p>Escribinos con tus fechas y te respondemos con disponibilidad y precio final.</p>
+  <button type="button" class="wa" id="ctaBtn"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>Escribir por WhatsApp</button>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Cabañas Monte Nativo</b>Camino a las bodegas km 3, Carmelo, Colonia, Uruguay</div>
+  <div><b>Contacto</b>WhatsApp 099 555 303<br>Instagram @montenativo.cabanas</div>
+  <div><b>Horario de atención</b>Todos los días, de 9 a 21 h</div>
+</div><div class="wrap"><p class="sample" style="color:inherit;opacity:.8">Dirección y contactos de ejemplo.</p></div></footer>
+
+<section class="sd"><div class="wrap">
+  <p><strong>Demo hecha por StonyDev.</strong> Web, consultas por WhatsApp, panel para ver las consultas y hosting, para posadas y cabañas.</p>
+  <a class="btn" href="https://stonydev.com/posadas/" target="_blank" rel="noopener">Quiero una así</a>
+</div></section>
+
+<button type="button" class="float" id="floatBtn" aria-label="Escribir por WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.2 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg></button>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dh"><div class="av">M</div><div><strong id="dlgT">Cabañas Monte Nativo</strong><small>Así le llega tu consulta al dueño</small></div></div>
+  <div class="chat"><div class="bub" id="msg"></div></div>
+  <div class="dbody">
+    <p>En la versión real este botón abre el WhatsApp de las cabañas con este mensaje ya escrito. La consulta queda guardada en el panel del dueño, que responde desde su teléfono.</p>
+    <div class="dbtns"><button type="button" class="ghost" id="copy">Copiar mensaje</button><button type="button" class="primary" id="close">Listo</button></div>
+  </div>
+</dialog>
+
+<script>
+{
+const units=[{"id":"coronilla","name":"Cabaña Coronilla","cap":"Para 2 personas","max":2,"price":135,"feat":["Cama king y estufa a leña","Tina de agua caliente en el deck","Rodeada de monte, sin vecinos a la vista"],"c":["#13283a","#ffcf7a","#5a3d2b"]},{"id":"tala","name":"Cabaña Tala","cap":"Para 2 personas","max":2,"price":115,"feat":["Ventanal mirando al arroyo","Cocina equipada y parrillero","Hamaca paraguaya bajo los árboles"],"c":["#1a2f24","#ffcf7a","#6b4a33"]},{"id":"ceibo","name":"Cabaña Ceibo","cap":"Hasta 4 personas","max":4,"price":170,"feat":["Dos ambientes y entrepiso","Fogón propio con leña incluida","La más amplia, pensada para familias"],"c":["#211a2e","#ffb08a","#4e3526"]}];
+const facts=[["Cinco hectáreas de monte nativo","M17 3L8 16h5l-6 9h20l-6-9h5zM17 25v6"],["Leña y desayuno incluidos","M6 26l22-8M6 18l22 8M17 4c6 6 6 10 0 14-6-4-6-8 0-14Z"],["Sendero propio al arroyo","M5 28c6-4 4-10 10-12s8-8 14-10"],["A 10 minutos de Carmelo","M17 4a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 5v5l4 2"]];
+const gallery=[["Noche de estrellas desde el deck","<rect width=\"400\" height=\"300\" fill=\"#0b1626\"/><g fill=\"#fff\"><circle cx=\"40\" cy=\"30\" r=\"1.6\"/><circle cx=\"100\" cy=\"60\" r=\"1.2\"/><circle cx=\"160\" cy=\"24\" r=\"1.8\"/><circle cx=\"220\" cy=\"70\" r=\"1.2\"/><circle cx=\"280\" cy=\"34\" r=\"1.6\"/><circle cx=\"340\" cy=\"60\" r=\"1.4\"/><circle cx=\"380\" cy=\"20\" r=\"1.2\"/><circle cx=\"130\" cy=\"110\" r=\"1.2\"/><circle cx=\"310\" cy=\"120\" r=\"1.6\"/></g><path d=\"M0 120c60-20 120 30 200 10s140-30 200-10\" stroke=\"#c6e55a\" stroke-width=\"1.5\" opacity=\".25\" fill=\"none\"/><g fill=\"#0a1711\"><path d=\"M0 300V180l30-50 30 50 20-40 30 60 40-70 40 70V300z\"/><path d=\"M240 300V170l40-70 30 60 30-40 30 70 30-30V300z\"/></g>"],["El sendero hasta el arroyo","<rect width=\"400\" height=\"300\" fill=\"#1c3a2a\"/><g fill=\"#2c5a3f\"><circle cx=\"40\" cy=\"60\" r=\"70\"/><circle cx=\"360\" cy=\"50\" r=\"80\"/><circle cx=\"200\" cy=\"20\" r=\"60\"/></g><g fill=\"#0e1f17\"><rect x=\"70\" y=\"80\" width=\"14\" height=\"220\"/><rect x=\"310\" y=\"70\" width=\"16\" height=\"230\"/></g><path d=\"M140 300c20-60 60-100 70-160 4 60 30 110 60 160z\" fill=\"#a98b5a\"/><path d=\"M190 150h40\" stroke=\"#4cc3cf\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".6\"/><g fill=\"#c6e55a\" opacity=\".7\"><circle cx=\"110\" cy=\"250\" r=\"4\"/><circle cx=\"290\" cy=\"240\" r=\"4\"/><circle cx=\"130\" cy=\"210\" r=\"3\"/></g>"],["Tina caliente en el deck","<rect width=\"400\" height=\"300\" fill=\"#13283a\"/><g fill=\"#fff\" opacity=\".7\"><circle cx=\"60\" cy=\"30\" r=\"1.5\"/><circle cx=\"200\" cy=\"50\" r=\"1.5\"/><circle cx=\"330\" cy=\"26\" r=\"1.5\"/></g><rect y=\"200\" width=\"400\" height=\"100\" fill=\"#5a3d2b\"/><g stroke=\"#3e2a1d\" stroke-width=\"3\"><path d=\"M0 230h400M0 260h400\"/></g><ellipse cx=\"200\" cy=\"190\" rx=\"110\" ry=\"34\" fill=\"#6b4a33\"/><ellipse cx=\"200\" cy=\"180\" rx=\"94\" ry=\"24\" fill=\"#4cc3cf\" opacity=\".8\"/><g stroke=\"#ecf2e8\" stroke-width=\"4\" fill=\"none\" opacity=\".5\" stroke-linecap=\"round\"><path d=\"M160 150c-10-14 10-20 0-36M200 146c-10-14 10-20 0-36M240 150c-10-14 10-20 0-36\"/></g>"],["Fogón al caer la tarde","<rect width=\"400\" height=\"300\" fill=\"#2a2338\"/><rect y=\"0\" width=\"400\" height=\"120\" fill=\"#463a5a\"/><g fill=\"#0a1711\"><path d=\"M0 230V120l40-50 40 60 50-80 50 80 40-40 50 60 40-50 40 50 50-40V230z\"/></g><rect y=\"230\" width=\"400\" height=\"70\" fill=\"#14231a\"/><ellipse cx=\"200\" cy=\"240\" rx=\"120\" ry=\"30\" fill=\"#ff9a5a\" opacity=\".2\"/><path d=\"M200 160c26 26 34 44 26 70h-52c-8-26 0-44 26-70Z\" fill=\"#ff9a5a\"/><path d=\"M200 190c12 14 16 24 10 40h-20c-6-16-2-26 10-40Z\" fill=\"#ffcf7a\"/><path d=\"M150 238l100-12M150 226l100 12\" stroke=\"#5a3d2b\" stroke-width=\"12\" stroke-linecap=\"round\"/>"]];
+const dist=[["Carmelo centro",10],["Puente giratorio",11],["Bodegas de la zona",15],["Nueva Palmira",30]];
+const faq=[["¿A qué hora es el check-in y el check-out?","El check-in es desde las 15 h y el check-out hasta las 11 h."],["¿Pueden ir niños?","Sí, en la Cabaña Ceibo. La Coronilla y la Tala están pensadas para parejas."],["¿Hay señal de celular y wifi?","Hay wifi en todas las cabañas. La señal de celular es débil en algunos puntos del monte."],["¿Cómo se paga la reserva?","Con una seña del 30% por transferencia bancaria, y el resto al llegar."],["¿Qué pasa si tengo que cancelar?","Si cancelás hasta 7 días antes, te devolvemos la seña o la pasamos a otra fecha."]];
+const unitWord="Cabaña";
+const factColor="#c6e55a";
+const pics={"coronilla":"img/coronilla.webp","tala":"img/tala.webp","ceibo":"img/ceibo.webp"};
+const $=s=>document.querySelector(s);
+const money=n=>'US$ '+n.toLocaleString('es-UY');
+function unitArt(c){return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${c[0]}"/><g fill="#fff" opacity=".6"><circle cx="40" cy="26" r="1.4"/><circle cx="120" cy="40" r="1.2"/><circle cx="270" cy="22" r="1.4"/></g><g fill="#0a1711"><path d="M0 200V90l24-40 24 40 20-30 20 40V200z"/><path d="M232 200V80l24-40 24 40 20-30 20 40V200z"/></g><path d="M100 150l60-70 60 70z" fill="${c[2]}"/><path d="M92 152l68-80 68 80" stroke="#2e2016" stroke-width="7" fill="none" stroke-linejoin="round"/><rect x="134" y="112" width="52" height="38" fill="${c[1]}" opacity=".9"/><path d="M160 112v38M134 131h52" stroke="#2e2016" stroke-width="3"/><rect x="80" y="152" width="160" height="8" fill="#2e2016"/><rect y="160" width="320" height="40" fill="#0e1f17"/></svg>`;}
+
+$('#facts').innerHTML=facts.map(([t,p])=>`<div class="fact"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="${p}" stroke="${factColor}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</div>`).join('');
+$('#cabins').innerHTML=units.map(c=>`<article class="cab"><div class="pic">${pics[c.id]?`<div class="pz"><img src="${pics[c.id]}" alt="${c.name}" loading="lazy" decoding="async"></div>`:unitArt(c.c)}</div><div class="body"><h3>${c.name}</h3><div class="cap">${c.cap}</div><ul>${c.feat.map(f=>`<li>${f}</li>`).join('')}</ul><div class="price"><div><b>${money(c.price)}</b> <span>/ noche</span></div><button type="button" class="primary" data-cab="${c.id}">Consultar</button></div></div></article>`).join('');
+if($('#track'))$('#track').innerHTML=gallery.map(([t,s])=>`<figure class="slide"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg><figcaption>${t}</figcaption></figure>`).join('');
+const maxD=Math.max(...dist.map(x=>x[1]));
+$('#dist').innerHTML=dist.map(([n,m])=>`<div class="d"><span>${n}</span><div class="bar"><i style="width:${m/maxD*100}%"></i></div><em>${m} min</em></div>`).join('');
+$('#faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const cabSel=$('#cab'),hues=$('#hues'),inD=$('#in'),outD=$('#out');
+cabSel.innerHTML=units.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+function fillGuests(){const c=units.find(x=>x.id===cabSel.value);const cur=+hues.value||2;hues.innerHTML=Array.from({length:c.max},(_,i)=>`<option value="${i+1}">${i+1} ${i?'personas':'persona'}</option>`).join('');hues.value=Math.min(cur,c.max);}
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const nice=s=>parse(s).toLocaleDateString('es-UY',{weekday:'short',day:'numeric',month:'short'});
+const t=new Date();const a=new Date(t.getFullYear(),t.getMonth(),t.getDate()+7);const b=new Date(t.getFullYear(),t.getMonth(),t.getDate()+9);
+inD.value=iso(a);outD.value=iso(b);inD.min=iso(t);outD.min=inD.value;
+function nights(){if(!inD.value||!outD.value)return 0;return Math.max(0,Math.round((parse(outD.value)-parse(inD.value))/864e5));}
+function calc(){const n=nights();const c=units.find(x=>x.id===cabSel.value);$('#noches').textContent=n?`${n} ${n>1?'noches':'noche'} en ${c.name}`:'Elegí una salida posterior a la llegada';$('#total').textContent=n?money(n*c.price):'—';}
+fillGuests();calc();
+cabSel.addEventListener('change',()=>{fillGuests();calc();});
+inD.addEventListener('change',()=>{if(nights()<1){const d=parse(inD.value);d.setDate(d.getDate()+2);outD.value=iso(d);}outD.min=inD.value;calc();});
+outD.addEventListener('change',calc);
+
+const dlg=$('#dlg');
+function openMsg(){
+  const n=nights();const c=units.find(x=>x.id===cabSel.value);
+  const txt=n?`¡Hola! Quisiera consultar por ${c.name}.\nLlegada: ${nice(inD.value)}\nSalida: ${nice(outD.value)}\n${hues.value} ${hues.value>1?'personas':'persona'}, ${n} ${n>1?'noches':'noche'}.\n¿Está disponible?`:'¡Hola! Quisiera consultar disponibilidad.';
+  $('#msg').textContent=txt;
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+}
+$('#reservar').addEventListener('submit',e=>{e.preventDefault();openMsg();});
+$('#floatBtn').addEventListener('click',openMsg);
+$('#ctaBtn').addEventListener('click',openMsg);
+$('#close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msg').textContent);$('#copy').textContent='Copiado';}catch(err){$('#copy').textContent='No se pudo copiar';}setTimeout(()=>{$('#copy').textContent='Copiar mensaje';},1800);});
+$('#cabins').addEventListener('click',e=>{const btn=e.target.closest('[data-cab]');if(!btn)return;cabSel.value=btn.dataset.cab;fillGuests();calc();$('#reservar').scrollIntoView({block:'center'});inD.focus({preventScroll:true});});
+
+const track=$('#track');
+if(track){
+const step=dir=>{const s=track.querySelector('.slide');track.scrollBy({left:dir*(s.offsetWidth+18),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
+$('#prev').addEventListener('click',()=>step(-1));
+$('#next').addEventListener('click',()=>step(1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+}
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+{
+const root=document.documentElement;
+if(window.gsap&&window.ScrollTrigger&&window.SplitText&&root.classList.contains('anim')){
+gsap.registerPlugin(ScrollTrigger,SplitText);
+const q=s=>[...document.querySelectorAll(s)];
+const E='expo.out',P='power3.out';
+const ready=Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,900))]);
+ready.then(()=>{
+  const hero=document.querySelector('.hero');
+  const lay=(hero.className.match(/split|stack|center/)||['split'])[0];
+  const box=hero.querySelector('.pw')||hero.querySelector('.art')||hero.querySelector(':scope>svg');
+  const ph=hero.querySelector('.ph');
+  const h1=SplitText.create('.hero h1',{type:'lines,words',mask:'lines'});
+  gsap.set('[data-a]',{visibility:'visible'});
+  const tl=gsap.timeline({defaults:{ease:E}});
+  const from={split:'inset(0% 0% 0% 100%)',stack:'inset(0% 50% 0% 50%)',center:'inset(0% 0% 0% 0%)'}[lay];
+  if(box&&lay!=='center')tl.fromTo(box,{clipPath:from},{clipPath:'inset(0% 0% 0% 0%)',duration:1.5,ease:'expo.inOut',clearProps:'clipPath'},0);
+  if(ph)tl.fromTo(ph,{scale:1.22},{scale:1,duration:2.4,ease:'power2.out'},0);
+  else if(box&&lay==='center')tl.from(box,{autoAlpha:0,duration:1.2},0);
+  tl.from('nav',{yPercent:-100,autoAlpha:0,duration:.8},.1)
+    .from(h1.words,{yPercent:115,duration:1.1,stagger:.055},lay==='center'?.25:.55)
+    .from('.hero .lead',{y:24,autoAlpha:0,duration:.9},'-=.75')
+    .from('.hero .book',{y:48,autoAlpha:0,duration:1},'-=.7');
+  if(ph)gsap.fromTo(ph,{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:true}});
+  const nav=document.querySelector('nav');
+  ScrollTrigger.create({start:60,end:'max',onToggle:s=>nav.classList.toggle('sc',s.isActive)});
+
+  gsap.from('.fact',{y:22,autoAlpha:0,duration:.8,stagger:.08,ease:P,scrollTrigger:{trigger:'.facts',start:'top 92%'}});
+  gsap.from('.fact svg',{scale:.4,rotation:-20,duration:.9,stagger:.08,ease:E,scrollTrigger:{trigger:'.facts',start:'top 92%'}});
+
+  q('section h2').forEach(h=>{
+    const sp=SplitText.create(h,{type:'lines,words',mask:'lines'});
+    const nxt=h.nextElementSibling&&h.nextElementSibling.classList.contains('lead')?h.nextElementSibling:null;
+    const t=gsap.timeline({scrollTrigger:{trigger:h,start:'top 86%'}});
+    t.from(sp.words,{yPercent:115,duration:1,stagger:.04,ease:E});
+    if(nxt)t.from(nxt,{y:18,autoAlpha:0,duration:.8,ease:P},'-=.7');
+  });
+
+  const reveal=(sel,vars,st)=>{const els=q(sel);if(!els.length)return;gsap.set(els,{autoAlpha:0,...vars});ScrollTrigger.batch(els,{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,x:0,y:0,scale:1,duration:1,stagger:st||.12,ease:E,overwrite:true})});};
+  reveal('.cab',{y:70});
+  reveal('.mosaic figure',{y:50,scale:.97},.14);
+  reveal('.slide',{x:80},.1);
+  reveal('details',{y:24},.06);
+  reveal('footer .wrap>div',{y:24},.08);
+  q('.pz').forEach(z=>gsap.fromTo(z,{scale:1.16},{scale:1,ease:'none',scrollTrigger:{trigger:z,start:'top bottom',end:'bottom 35%',scrub:.6}}));
+
+  const dist=document.querySelector('#dist');
+  if(dist){
+    gsap.from('.bar i',{scaleX:0,transformOrigin:'0% 50%',duration:1.4,stagger:.1,ease:E,scrollTrigger:{trigger:dist,start:'top 85%'}});
+    q('.d em').forEach((e,i)=>{const n=parseInt(e.textContent,10)||0;const o={v:0};e.textContent='0 min';gsap.to(o,{v:n,duration:1.4,delay:i*.1,ease:E,scrollTrigger:{trigger:dist,start:'top 85%'},onUpdate:()=>{e.textContent=Math.round(o.v)+' min';}});});
+  }
+  gsap.from('.cta .wa',{y:20,autoAlpha:0,duration:.9,ease:E,scrollTrigger:{trigger:'.cta',start:'top 80%'}});
+  gsap.from('.float',{scale:0,autoAlpha:0,duration:.7,delay:1.8,ease:'back.out(1.6)'});
+
+  const tot=document.querySelector('#total');
+  let last=tot.textContent;
+  const totObs=new MutationObserver(()=>{if(tot.textContent===last)return;last=tot.textContent;gsap.fromTo(tot,{y:8,autoAlpha:.2},{y:0,autoAlpha:1,duration:.45,ease:P});});
+  totObs.observe(tot,{childList:true,characterData:true,subtree:true});
+  const dlg=document.querySelector('#dlg');
+  const dlgObs=new MutationObserver(()=>{if(!dlg.open)return;gsap.fromTo(dlg,{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,ease:E});gsap.fromTo('.bub',{y:16,scale:.9,autoAlpha:0,transformOrigin:'100% 100%'},{y:0,scale:1,autoAlpha:1,duration:.5,delay:.2,ease:P});});
+  dlgObs.observe(dlg,{attributes:true,attributeFilter:['open']});
+});
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
