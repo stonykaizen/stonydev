@@ -4,7 +4,9 @@
 // - ViewContent en cada página de servicio (content_name = servicio).
 // - Contact en cada clic a WhatsApp (cualquier enlace a wa.me).
 // - Lead cuando se envía el formulario de contacto.
+// Si hay ID de Google Analytics, cada evento también va a GA4 (ver analytics.ts).
 import { SITE } from '../config';
+import { gaEvent, initAnalytics } from './analytics';
 
 type FbqFn = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -23,13 +25,43 @@ declare global {
 
 type Params = Record<string, string | number>;
 
+const GA_EVENTS: Partial<Record<string, string>> = {
+  Contact: 'contacto_whatsapp',
+  Lead: 'generate_lead',
+};
+
 export function track(event: 'PageView' | 'ViewContent' | 'Contact' | 'Lead', params?: Params) {
   window.fbq?.('track', event, params);
+  const ga = GA_EVENTS[event];
+  if (ga) gaEvent(ga, params);
 }
 
+let listening = false;
+
+// Un solo listener para todos los botones de WhatsApp del sitio.
+function listenWhatsAppClicks(pageName: string) {
+  if (listening) return;
+  listening = true;
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target as Element | null;
+      const link = target?.closest<HTMLAnchorElement>('a[href^="https://wa.me/"]');
+      if (link) track('Contact', { content_name: link.dataset.track || pageName });
+    },
+    { capture: true }
+  );
+}
+
+// Arranca la medición de la página: Google Analytics y el píxel de Meta, cada uno solo si
+// tiene su ID. Sin ningún ID no se carga nada.
 export function initPixel(page: { name: string; category?: string }) {
+  if (typeof window === 'undefined') return;
+  initAnalytics(page);
+  if (SITE.gaMeasurementId || SITE.metaPixelId) listenWhatsAppClicks(page.name);
+
   const id = SITE.metaPixelId;
-  if (!id || typeof window === 'undefined' || window.fbq) return;
+  if (!id || window.fbq) return;
 
   // Equivalente tipado del fragmento base que da Meta.
   const fbq = function (...args: unknown[]) {
@@ -53,15 +85,4 @@ export function initPixel(page: { name: string; category?: string }) {
   if (page.category) {
     track('ViewContent', { content_name: page.name, content_category: page.category });
   }
-
-  // Un solo listener para todos los botones de WhatsApp del sitio.
-  document.addEventListener(
-    'click',
-    (event) => {
-      const target = event.target as Element | null;
-      const link = target?.closest<HTMLAnchorElement>('a[href^="https://wa.me/"]');
-      if (link) track('Contact', { content_name: link.dataset.track || page.name });
-    },
-    { capture: true }
-  );
 }

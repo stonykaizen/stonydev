@@ -26,6 +26,8 @@ verificá `npm run lint && npm run build` antes de pushear a main.
 - Precios solo los del documento "Precios y paquetes de StonyDev"; no inventar clientes,
   cifras ni testimonios.
 - Píxel de Meta en `src/lib/pixel.ts`, ID por `VITE_META_PIXEL_ID`; sin ID no carga nada.
+- Google Analytics 4 en `src/lib/analytics.ts`, ID por `VITE_GA_MEASUREMENT_ID`; sin ID no carga
+  nada. Usa los mismos nombres de página que el píxel (`content_group`).
 - Los proyectos del portfolio son **conceptos de ejemplo**, no clientes reales — mantener las
   etiquetas "Concepto · Demo en vivo".
 - Las demos de `public/demos/` son HTML estático autocontenido con `noindex` y un banner de

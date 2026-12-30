@@ -48,6 +48,9 @@ public/
 - **Píxel de Meta:** se activa poniendo el ID en la variable de entorno `VITE_META_PIXEL_ID`
   (en Vercel). Sin ID no se carga nada. Envía PageView en todas las páginas, ViewContent en
   las de servicio, Contact al tocar un enlace de WhatsApp y Lead al mandar el formulario.
+- **Google Analytics 4:** se activa con `VITE_GA_MEASUREMENT_ID` (en Vercel). Sin ID no se carga
+  nada. Manda page_view con el nombre de la página como `content_group` (los mismos nombres que
+  el píxel), `contacto_whatsapp` al tocar WhatsApp y `generate_lead` al mandar el formulario.
 - Los precios salen del documento "Precios y paquetes de StonyDev" (pesos uruguayos, sin IVA).
 - La auditoría de mejoras pendientes vive en [`MEJORAS.md`](./MEJORAS.md).
 

@@ -20,6 +20,7 @@ export default function NicheLanding({ niche }: { niche: Niche }) {
     p.name.toLowerCase().includes(niche.slug)
   );
   const redes = getModule(niche.services.redes.module).packages?.find((p) => !p.soon);
+  const anuncios = getModule(niche.services.anuncios.module).packages?.find((p) => !p.soon);
 
   // Web arriba, redes y anuncios abajo. Cada tarjeta lleva a su página propia.
   const cards = [
@@ -41,7 +42,7 @@ export default function NicheLanding({ niche }: { niche: Niche }) {
       href: `/${niche.slug}/anuncios/`,
       kicker: 'Anuncios',
       ...niche.services.anuncios.card,
-      price: 'A medida · Consultá',
+      price: anuncios ? `Desde ${anuncios.monthly} por mes` : 'Consultá',
       soon: false,
     },
   ];
